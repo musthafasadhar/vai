@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAIVAANITH | Global Sovereignty</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Inter:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #c5a059; --bg: #050505; --text: #ffffff; --muted: #888888; }
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+        /* 3D BACKGROUND CANVAS */
+        #canvas3d { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.4; }
+
+        nav {
+            position: fixed; top: 0; width: 100%; height: 90px; display: flex;
+            align-items: center; justify-content: space-between; padding: 0 6%;
+            z-index: 1000; background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(15px);
+        }
+        .logo { font-family: 'Cormorant Garamond'; font-size: 1.8rem; letter-spacing: 4px; }
+        .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.7rem; letter-spacing: 2px; margin-left: 30px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* HERO */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .hero h1 { font-family: 'Cormorant Garamond'; font-size: 7vw; font-weight: 300; line-height: 0.9; margin-bottom: 20px; }
+        
+        /* THE MAP STRUCTURE */
+        .map-container { padding: 100px 6%; position: relative; }
+        .map-line { position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: linear-gradient(to bottom, transparent, var(--gold), transparent); z-index: -1; }
+        
+        .map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; margin-top: 50px; }
+        .map-item { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 40px; border-radius: 5px; }
+        .map-item h4 { color: var(--gold); font-family: 'Cormorant Garamond'; font-size: 1.8rem; margin-bottom: 10px; }
+
+        .cursor { width: 10px; height: 10px; background: var(--gold); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; box-shadow: 0 0 20px var(--gold); }
+
+        footer { padding: 80px 6%; border-top: 1px solid #111; display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<canvas id="canvas3d"></canvas>
+
+<nav>
+    <div class="logo">VAIVAANITH</div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">The Founders</a>
+        <a href="intelligence.html">Intelligence (Blog)</a>
+        <a href="faq.html">Governance FAQ</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Strategic <br><i>Architecture.</i></h1>
+    <p style="color:var(--muted); letter-spacing: 3px; font-size: 0.8rem; text-transform: uppercase;">Holding • Governance • Innovation</p>
+</section>
+
+<section class="map-container">
+    <div class="map-line"></div>
+    <center><h2 style="font-family:'Cormorant Garamond'; font-size: 3rem; margin-bottom: 50px;">Global Venture Map</h2></center>
+    
+    <div class="map-grid">
+        <div class="map-item">
+            <span>01 — Infrastructure</span>
+            <h4>Vaikhar & StacX</h4>
+            <p>Managing over 40TB of private enterprise data through proprietary cloud nodes in the Singapore and Frankfurt corridors.</p>
+        </div>
+        <div class="map-item">
+            <span>02 — Intelligence</span>
+            <h4>Glowvai AI</h4>
+            <p>Our neural-network research lab focused on automating aesthetic consumerism for luxury markets.</p>
+        </div>
+        <div class="map-item">
+            <span>03 — Narrative</span>
+            <h4>Vaithra Media</h4>
+            <p>A closed-circle production house controlling the intellectual property of 4 upcoming feature concepts.</p>
+        </div>
+        <div class="map-item">
+            <span>04 — Commerce</span>
+            <h4>Vyapaarnet</h4>
+            <p>The exclusive bridge for cross-border trade between MENA and South Asian digital service providers.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div>© 2026 VAIVAANITH PRIVATE LIMITED</div>
+    <div>PRIVATE OFFICE: ZURICH • DUBAI • HYDERABAD</div>
+</footer>
+
+<script>
+    // Cursor
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+    });
+
+    // Simple 3D Mesh Effect (Canvas)
+    const canvas = document.getElementById('canvas3d');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    let particles = [];
+    function init() {
+        for(let i=0; i<100; i++) particles.push({x: Math.random()*canvas.width, y: Math.random()*canvas.height, vx: Math.random()-0.5, vy: Math.random()-0.5});
+    }
+    function animate() {
+        ctx.clearRect(0,0,canvas.width, canvas.height);
+        ctx.strokeStyle = '#c5a05933';
+        particles.forEach(p => {
+            p.x += p.vx; p.y += p.vy;
+            if(p.x<0 || p.x>canvas.width) p.vx*=-1;
+            if(p.y<0 || p.y>canvas.height) p.vy*=-1;
+            particles.forEach(p2 => {
+                let dist = Math.hypot(p.x-p2.x, p.y-p2.y);
+                if(dist < 100) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.stroke(); }
+            });
+        });
+        requestAnimationFrame(animate);
+    }
+    init(); animate();
+</script>
+</body>
+</html>
